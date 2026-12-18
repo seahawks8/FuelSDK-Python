@@ -1,8 +1,9 @@
 # FuelSDK-Python v1.4.0
 Salesforce Marketing Cloud Fuel SDK for Python
 
-This is a fork of the original repo, 
-the original repo is not maintained, so I decided to fork and maintain.
+This is a maintained fork of [salesforce-marketingcloud/FuelSDK-Python](https://github.com/salesforce-marketingcloud/FuelSDK-Python), which is archived and no longer maintained. It is published on PyPI as [Salesforce-FuelSDK-Sans](https://pypi.org/project/Salesforce-FuelSDK-Sans/).
+
+It is a drop-in replacement for the original `Salesforce-FuelSDK` package: the `FuelSDK` module and its API are unchanged. The differences are that it installs on current Python versions, depends on `suds-community` instead of the abandoned `suds-jurko`, and no longer depends on `wsgiref` or `distribute`.
 
 ## Overview
 
@@ -67,9 +68,9 @@ New Features in Version 1.3.0
         'wsdl_file_local_loc': r'<WSDL_PATH>/ExactTargetWSDL.xml',
         'useOAuth2Authentication': 'True',
         'accountId': '<TARGET_ACCOUNT_ID>',
-        'scope': '<PERMISSION_LIST>'
-        'applicationType': '<APPLICATION_TYPE>'
-        'redirectURI': '<REDIRECT_URI_FOR_PUBLIC/WEB_APP>'
+        'scope': '<PERMISSION_LIST>',
+        'applicationType': '<APPLICATION_TYPE>',
+        'redirectURI': '<REDIRECT_URI_FOR_PUBLIC/WEB_APP>',
         'authorizationCode': '<AUTHORIZATION_CODE_FOR_PUBLIC/WEB_APP>'
     })
   ```

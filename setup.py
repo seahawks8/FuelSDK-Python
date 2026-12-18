@@ -5,7 +5,7 @@ from setuptools import setup
 __version__ = '1.4.0'
 
 
-with open('README.md') as f:
+with open('README.md', encoding='utf-8') as f:
     readme = f.read()
 
 with open(join(dirname(realpath(__file__)), 'requirements.txt')) as f:
@@ -24,6 +24,10 @@ setup(
     python_requires='>=3.10',
     packages=['FuelSDK'],
     url='https://github.com/seahawks8/FuelSDK-Python',
+    project_urls={
+        'Source': 'https://github.com/seahawks8/FuelSDK-Python',
+        'Changelog': 'https://github.com/seahawks8/FuelSDK-Python/releases',
+    },
     license='MIT',
     install_requires=PACKAGE_INSTALL_REQUIRES,
     classifiers=[
