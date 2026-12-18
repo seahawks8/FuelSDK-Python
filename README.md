@@ -1,4 +1,4 @@
-# FuelSDK-Python v1.3.0
+# FuelSDK-Python v1.4.0
 Salesforce Marketing Cloud Fuel SDK for Python
 
 This is a fork of the original repo, 
@@ -7,6 +7,14 @@ the original repo is not maintained, so I decided to fork and maintain.
 ## Overview
 
 The Fuel SDK for Python provides easy access to Salesforce Marketing Cloud's Fuel API Family services, including a collection of REST APIs and a SOAP API. These APIs provide access to Salesforce Marketing Cloud functionality via common collection types such as array/hash.
+
+New in Version 1.4.0
+------------
+* Fixed decoding of the app JWT (`params['jwt']`) on PyJWT 2.x: the HS256 algorithm is now passed explicitly, and the refresh token is read from the decoded JWT
+* Requires Python 3.10 or later. Older Python versions can keep using 1.3.1, which pip selects for them automatically
+* Raised minimum dependency versions to releases without known advisories: PyJWT 2.15.0, requests 2.33.0, suds-community 1.2.0
+* Samples in `objsamples` now run on Python 3
+* No changes to the public API
 
 New Features in Version 1.3.1
 ------------
@@ -121,7 +129,7 @@ New Features in Version 1.1.1
 The Fuel SDK for python can be easily installed from the [Python Package Index](https://pypi.python.org/pypi) using the [pip](https://pip.readthedocs.org) command. Pip is a tool for installing and managing Python packages.
 
 ```
-pip install Salesforce-FuelSDK
+pip install Salesforce-FuelSDK-Sans
 ```
 
 ## Getting Started
@@ -180,11 +188,11 @@ list.auth_stub = myClient
 response = list.get()
 
 # Print out the results for viewing
-print 'Post Status: ' + str(response.status)
-print 'Code: ' + str(response.code)
-print 'Message: ' + str(response.message)
-print 'Result Count: ' + str(len(response.results))
-print 'Results: ' + str(response.results)
+print('Post Status: ' + str(response.status))
+print('Code: ' + str(response.code))
+print('Message: ' + str(response.message))
+print('Result Count: ' + str(len(response.results)))
+print('Results: ' + str(response.results))
 ```
 
 
@@ -241,19 +249,19 @@ Find more sample files that illustrate using all of the available functions for 
 
 Sample List:
 
-* [BounceEvent](https://github.com/salesforce-marketingcloud/FuelSDK-Python/tree/master/objsamples/sample_bounceevent.py)
-* [Campaign](https://github.com/salesforce-marketingcloud/FuelSDK-Python/tree/master/objsamples/sample_campaign.py)
-* [ClickEvent](https://github.com/salesforce-marketingcloud/FuelSDK-Python/tree/master/objsamples/sample_clickevent.py)
-* [ContentArea](https://github.com/salesforce-marketingcloud/FuelSDK-Python/tree/master/objsamples/sample_contentarea.py)
-* [DataExtension](https://github.com/salesforce-marketingcloud/FuelSDK-Python/tree/master/objsamples/sample_dataextension.py)
-* [Email](https://github.com/salesforce-marketingcloud/FuelSDK-Python/tree/master/objsamples/sample_email.py)
-* [List](https://github.com/salesforce-marketingcloud/FuelSDK-Python/tree/master/objsamples/sample_list.py)
-* [List > Subscriber](https://github.com/salesforce-marketingcloud/FuelSDK-Python/tree/master/objsamples/sample_list_subscriber.py)
-* [OpenEvent](https://github.com/salesforce-marketingcloud/FuelSDK-Python/tree/master/objsamples/sample_openevent.py)
-* [SentEvent](https://github.com/salesforce-marketingcloud/FuelSDK-Python/tree/master/objsamples/sample_sentevent.py)
-* [Subscriber](https://github.com/salesforce-marketingcloud/FuelSDK-Python/tree/master/objsamples/sample_subscriber.py)
-* [TriggeredSend](https://github.com/salesforce-marketingcloud/FuelSDK-Python/tree/master/objsamples/sample_triggeredsend.py)
-* [UnsubEvent](https://github.com/salesforce-marketingcloud/FuelSDK-Python/tree/master/objsamples/sample_unsubevent.py)
+* [BounceEvent](https://github.com/seahawks8/FuelSDK-Python/tree/master/objsamples/sample_bounceevent.py)
+* [Campaign](https://github.com/seahawks8/FuelSDK-Python/tree/master/objsamples/sample_campaign.py)
+* [ClickEvent](https://github.com/seahawks8/FuelSDK-Python/tree/master/objsamples/sample_clickevent.py)
+* [ContentArea](https://github.com/seahawks8/FuelSDK-Python/tree/master/objsamples/sample_contentarea.py)
+* [DataExtension](https://github.com/seahawks8/FuelSDK-Python/tree/master/objsamples/sample_dataextension.py)
+* [Email](https://github.com/seahawks8/FuelSDK-Python/tree/master/objsamples/sample_email.py)
+* [List](https://github.com/seahawks8/FuelSDK-Python/tree/master/objsamples/sample_list.py)
+* [List > Subscriber](https://github.com/seahawks8/FuelSDK-Python/tree/master/objsamples/sample_list_subscriber.py)
+* [OpenEvent](https://github.com/seahawks8/FuelSDK-Python/tree/master/objsamples/sample_openevent.py)
+* [SentEvent](https://github.com/seahawks8/FuelSDK-Python/tree/master/objsamples/sample_sentevent.py)
+* [Subscriber](https://github.com/seahawks8/FuelSDK-Python/tree/master/objsamples/sample_subscriber.py)
+* [TriggeredSend](https://github.com/seahawks8/FuelSDK-Python/tree/master/objsamples/sample_triggeredsend.py)
+* [UnsubEvent](https://github.com/seahawks8/FuelSDK-Python/tree/master/objsamples/sample_unsubevent.py)
 
 
 You can also download a copy of wsdl file from the obsamples directory and mention its path in the config file (config.python) like below:  
@@ -263,10 +271,10 @@ Using this wsdl file also resolves [issue:81](https://github.com/salesforce-mark
 
 ## Development on FuelSDK-Python
 
-If you would like to help contribute to the FuelSDK-Python project, checkout the code from the [GitHub project page](https://github.com/salesforce-marketingcloud/FuelSDK-Python). The use of [virtualenvwrapper](http://virtualenvwrapper.readthedocs.org/) is highly recommended. After installing virtualenvwrapper you can run the following commands to setup a sandbox for development.
+If you would like to help contribute to the FuelSDK-Python project, checkout the code from the [GitHub project page](https://github.com/seahawks8/FuelSDK-Python). The use of [virtualenvwrapper](http://virtualenvwrapper.readthedocs.org/) is highly recommended. After installing virtualenvwrapper you can run the following commands to setup a sandbox for development.
 
 ```
-git clone git@github.com:salesforce-marketingcloud/FuelSDK-Python.git
+git clone https://github.com/seahawks8/FuelSDK-Python.git
 mkvirtualenv FuelSDK-Python
 cd FuelSDK-Python
 pip install -r requirements.txt
@@ -283,60 +291,15 @@ On Windows:
 
 ## Requirements
 
-Python 3.3.x
+Python 3.10 or later (tested on 3.10 through 3.15).
 
 Libraries:
 
-* pyjwt
+* PyJWT
 * requests
-* suds
+* suds-community
 
-### Custom Suds Changes (Deprecated)
-
-**Note**: Suds is now patched at runtime when importing the FuelSDK. You no longer need to edit the library. Please be aware of the change.
-
-The default Suds 0.4 Package that is available for download needs to have a couple small fixes applied in order for it to fully support the Fuel SDK. Please update your suds installation using the following instructions:
-Suds-jurko 0.6 supports Python 3.x.x
-
-- Download the suds package source from https://pypi.python.org/pypi/suds-jurko/0.6
-- Open the file located wihin the uncompressed files at: `suds\mx\appender.py`
-- At line 223, the following lines will be present:
-```python
-child.setText(p.get())
-parent.append(child)
-for item in p.items():
-  cont = Content(tag=item[0], value=item[1])
-  Appender.append(self, child, cont)
-```
-
-- Replace those lines with:
-```python
-child_value = p.get()
-if(child_value is None):
-  pass
-else:
-  child.setText(child_value)
-  parent.append(child)
-  for item in p.items():
-    cont = Content(tag=item[0], value=item[1])
-    Appender.append(self, child, cont)
-```
-
-- Open the file located wihin the uncompressed files at `suds\bindings\document.py`
-- After line 62 which reads:
-```python
-n += 1
-```
-
-- Add the following lines:
-```python
-if value is None:
-  continue
-```
-- Install Suds by running the command
-```
-python setup.py install
-``
+Suds is patched at runtime when FuelSDK is imported. You do not need to edit the suds library yourself.
 
 ## Copyright and license
 Copyright (c) 2017 Salesforce

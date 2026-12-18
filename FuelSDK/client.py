@@ -195,12 +195,17 @@ class ET_Client(object):
 
         ## get the JWT from the params if passed in...or go to the server to get it
         if (params is not None and 'jwt' in params):
-            decodedJWT = jwt.decode(params['jwt'], self.appsignature)
+            # 'none' is the placeholder in config.python.template: it is public, so a JWT signed with it proves nothing
+            if self.is_none_or_empty_or_blank(self.appsignature) or self.appsignature.strip().lower() == 'none':
+                raise Exception('appsignature is not set: a real appsignature must be passed when instantiating ET_Client '
+                                'or provided in environment variables / config file in order to verify the jwt')
+            # Marketing Cloud signs the app JWT with HMAC SHA-256 using the app signature
+            decodedJWT = jwt.decode(params['jwt'], self.appsignature, algorithms=['HS256'])
             self.authToken = decodedJWT['request']['user']['oauthToken']
             self.authTokenExpiration = time.time() + decodedJWT['request']['user']['expiresIn']
             self.internalAuthToken = decodedJWT['request']['user']['internalOauthToken']
-            if 'refreshToken' in decodedJWT:
-                self.refreshKey = tokenResponse['request']['user']['refreshToken']
+            if 'refreshToken' in decodedJWT['request']['user']:
+                self.refreshKey = decodedJWT['request']['user']['refreshToken']
             self.build_soap_client()
             pass
         else:
@@ -248,7 +253,7 @@ class ET_Client(object):
 
         self.soap_client = suds.client.Client(self.wsdl_file_url, faults=False, cachingpolicy=1)
         self.soap_client.set_options(location=self.soap_endpoint)
-        self.soap_client.set_options(headers={'user-agent' : 'FuelSDK-Python-v1.3.0'})
+        self.soap_client.set_options(headers={'user-agent' : 'FuelSDK-Python-v1.4.0'})
 
         if self.use_oAuth2_authentication == 'True':
             element_oAuth = Element('fueloauth', ns=('etns', 'http://exacttarget.com'))
@@ -277,7 +282,7 @@ class ET_Client(object):
 
         #If we don't already have a token or the token expires within 5 min(300 seconds), get one
         if (force_refresh or self.authToken is None or (self.authTokenExpiration is not None and time.time() + 300 > self.authTokenExpiration)):
-            headers = {'content-type' : 'application/json', 'user-agent' : 'FuelSDK-Python-v1.3.0'}
+            headers = {'content-type' : 'application/json', 'user-agent' : 'FuelSDK-Python-v1.4.0'}
             if (self.authToken is None):
                 payload = {'clientId' : self.client_id, 'clientSecret' : self.client_secret, 'accessType': 'offline'}
             else:
@@ -313,7 +318,7 @@ class ET_Client(object):
                 or self.authTokenExpiration is not None and time.time() + 300 > self.authTokenExpiration:
 
             headers = {'content-type': 'application/json',
-                       'user-agent': 'FuelSDK-Python-v1.3.0'}
+                       'user-agent': 'FuelSDK-Python-v1.4.0'}
 
             payload = self.create_payload()
 
@@ -391,7 +396,7 @@ class ET_Client(object):
         """
         try:
             r = requests.get(self.base_api_url + '/platform/v1/endpoints/soap', headers={
-                'user-agent': 'FuelSDK-Python-v1.3.0',
+                'user-agent': 'FuelSDK-Python-v1.4.0',
                 'authorization': 'Bearer ' + self.authToken
             })
 
