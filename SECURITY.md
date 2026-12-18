@@ -2,20 +2,23 @@
 
 ## Supported Versions
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Security fixes are made to the latest release only.
 
 | Version | Supported          |
 | ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+| 1.4.x   | :white_check_mark: |
+| < 1.4   | :x:                |
 
 ## Reporting a Vulnerability
 
-Use this section to tell people how to report a vulnerability.
+Please do not open a public issue for a security problem.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+Report it privately through GitHub: on the repository's
+[Security tab](https://github.com/seahawks8/FuelSDK-Python/security), choose
+"Report a vulnerability". Include the package version, your Python version, and
+steps to reproduce.
+
+This is a community-maintained fork with a single maintainer, so responses are
+best effort. If the problem is in a dependency (PyJWT, requests, suds-community)
+or in the Salesforce Marketing Cloud API itself, please report it to that project
+or to Salesforce.

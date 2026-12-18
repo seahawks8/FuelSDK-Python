@@ -92,28 +92,28 @@ try:
     # Do not run the "Retrieve All Subscribers" request for testing if you have more than 100,000 records in your account as it will take a long time to complete.
 
     # Retrieve All Subcribers with GetMoreResults
-    print '>>> Retrieve All Subcribers with GetMoreResults'
+    print('>>> Retrieve All Subcribers with GetMoreResults')
     getSub = ET_Client.ET_Subscriber()
     getSub.auth_stub = stubObj
     getSub.props = ["SubscriberKey", "EmailAddress", "Status"]
     getResponse = getSub.get()
-    print 'Retrieve Status: ' + str(getResponse.status)
-    print 'Code: ' + str(getResponse.code)
-    print 'Message: ' + str(getResponse.message)
-    print 'MoreResults: ' + str(getResponse.more_results)
-    print 'RequestID: ' + str(getResponse.request_id)
-    print 'Results Length: ' + str(len(getResponse.results))
+    print('Retrieve Status: ' + str(getResponse.status))
+    print('Code: ' + str(getResponse.code))
+    print('Message: ' + str(getResponse.message))
+    print('MoreResults: ' + str(getResponse.more_results))
+    print('RequestID: ' + str(getResponse.request_id))
+    print('Results Length: ' + str(len(getResponse.results)))
     #print 'Results: ' + str(getResponse.results)
 
     while getResponse.more_results: 
-        print '>>> Continue Retrieve All Subcribers with GetMoreResults'
+        print('>>> Continue Retrieve All Subcribers with GetMoreResults')
         getResponse = getSub.getMoreResults()
-        print 'Retrieve Status: ' + str(getResponse.status)
-        print 'Code: ' + str(getResponse.code)
-        print 'Message: ' + str(getResponse.message)
-        print 'MoreResults: ' + str(getResponse.more_results)
-        print 'RequestID: ' + str(getResponse.request_id)
-        print 'Results Length: ' + str(len(getResponse.results))
+        print('Retrieve Status: ' + str(getResponse.status))
+        print('Code: ' + str(getResponse.code))
+        print('Message: ' + str(getResponse.message))
+        print('MoreResults: ' + str(getResponse.more_results))
+        print('RequestID: ' + str(getResponse.request_id))
+        print('Results Length: ' + str(len(getResponse.results)))
     '''
 
 except Exception as e:

@@ -2,14 +2,14 @@ from os.path import dirname, join, realpath
 from setuptools import setup
 
 
-__version__ = '1.3.1'
+__version__ = '1.4.0'
 
 
 with open('README.md') as f:
     readme = f.read()
 
 with open(join(dirname(realpath(__file__)), 'requirements.txt')) as f:
-    PACKAGE_INSTALL_REQUIRES = [line[:-1] for line in f]
+    PACKAGE_INSTALL_REQUIRES = [line.strip() for line in f if line.strip()]
 
 print(PACKAGE_INSTALL_REQUIRES)
 
@@ -21,7 +21,7 @@ setup(
     long_description_content_type="text/markdown",
     author='Seahawks8',
     py_modules=['ET_Client'],
-    python_requires='>=3',
+    python_requires='>=3.10',
     packages=['FuelSDK'],
     url='https://github.com/seahawks8/FuelSDK-Python',
     license='MIT',
@@ -32,6 +32,11 @@ setup(
         'License :: OSI Approved :: MIT License',
         'Operating System :: OS Independent',
         'Topic :: Software Development :: Libraries',
-        'Programming Language :: Python :: 3.7',
+        'Programming Language :: Python :: 3.10',
+        'Programming Language :: Python :: 3.11',
+        'Programming Language :: Python :: 3.12',
+        'Programming Language :: Python :: 3.13',
+        'Programming Language :: Python :: 3.14',
+        'Programming Language :: Python :: 3.15',
     ],
 )

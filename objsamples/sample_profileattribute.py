@@ -19,5 +19,5 @@ try:
     print('Results: ' + str(postResponse.results))
 
 except Exception as e:
-    print('Caught exception: ' + e.message)
+    print('Caught exception: ' + str(e))
     print(e)

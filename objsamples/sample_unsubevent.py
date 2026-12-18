@@ -37,31 +37,31 @@ try:
     
     #  The following request could potentially bring back large amounts of data if run against a production account
     '''
-    print '>>> Retrieve All UnsubEvents with GetMoreResults'
+    print('>>> Retrieve All UnsubEvents with GetMoreResults')
     getUnsubEvent = ET_Client.ET_UnsubEvent()
     getUnsubEvent.auth_stub = stubObj
     getUnsubEvent.props = ["SendID","SubscriberKey","EventDate","Client.ID","EventType","BatchID","TriggeredSendDefinitionObjectID","PartnerKey"]
     getResponse = getUnsubEvent.get()
-    print 'Retrieve Status: ' + str(getResponse.status)
-    print 'Code: ' + str(getResponse.code)
-    print 'Message: ' + str(getResponse.message)
-    print 'MoreResults: ' + str(getResponse.more_results)
-    print 'RequestID: ' + str(getResponse.request_id)
-    print 'Results Length: ' + str(len(getResponse.results))
+    print('Retrieve Status: ' + str(getResponse.status))
+    print('Code: ' + str(getResponse.code))
+    print('Message: ' + str(getResponse.message))
+    print('MoreResults: ' + str(getResponse.more_results))
+    print('RequestID: ' + str(getResponse.request_id))
+    print('Results Length: ' + str(len(getResponse.results)))
     # Since this could potentially return a large number of results, we do not want to print the results
     #print 'Results: ' + str(getResponse.results)
     
     while getResponse.more_results:
-        print '>>> Continue Retrieve All UnsubEvents with GetMoreResults'
+        print('>>> Continue Retrieve All UnsubEvents with GetMoreResults')
         getResponse = getUnsubEvent.getMoreResults()
-        print 'Retrieve Status: ' + str(getResponse.status)
-        print 'Code: ' + str(getResponse.code)
-        print 'Message: ' + str(getResponse.message)
-        print 'MoreResults: ' + str(getResponse.more_results)
-        print 'RequestID: ' + str(getResponse.request_id)
-        print 'Results Length: ' + str(len(getResponse.results))
+        print('Retrieve Status: ' + str(getResponse.status))
+        print('Code: ' + str(getResponse.code))
+        print('Message: ' + str(getResponse.message))
+        print('MoreResults: ' + str(getResponse.more_results))
+        print('RequestID: ' + str(getResponse.request_id))
+        print('Results Length: ' + str(len(getResponse.results)))
     '''
 
 except Exception as e:
-    print('Caught exception: ' + e.message)
+    print('Caught exception: ' + str(e))
     print(e)
